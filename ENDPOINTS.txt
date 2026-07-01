@@ -1,0 +1,76 @@
+# ENDPOINTS.txt
+# Proyecto AA5_EV03 - Diseño y desarrollo de servicios web
+# Autor: Rene Enríquez
+
+BASE URL:
+http://localhost:3000
+
+------------------------------------------------------------
+1. REGISTRO DE USUARIO
+------------------------------------------------------------
+Método: POST
+URL: /auth/register
+Descripción: Registra un nuevo usuario en la base de datos con contraseña encriptada (bcrypt).
+
+Body (JSON):
+{
+  "username": "rene3",
+  "password": "123456"
+}
+
+Respuesta exitosa (201):
+{
+  "message": "Usuario registrado correctamente"
+}
+
+------------------------------------------------------------
+2. LOGIN DE USUARIO
+------------------------------------------------------------
+Método: POST
+URL: /auth/login
+Descripción: Autentica al usuario y devuelve un token JWT.
+
+Body (JSON):
+{
+  "username": "rene3",
+  "password": "123456"
+}
+
+Respuesta exitosa (200):
+{
+  "message": "Autenticación satisfactoria",
+  "token": "eyJhbGciOiJIUzI1NiIsInR..."
+}
+
+Error (401):
+{
+  "message": "Error en la autenticación"
+}
+
+------------------------------------------------------------
+3. PERFIL PROTEGIDO
+------------------------------------------------------------
+Método: GET
+URL: /auth/profile
+Descripción: Devuelve la información del usuario autenticado. Requiere token JWT en el header.
+
+Headers:
+Authorization: Bearer TU_TOKEN_AQUI
+
+Respuesta exitosa (200):
+{
+  "message": "Acceso al perfil autorizado",
+  "user": {
+    "id": 13,
+    "username": "rene3",
+    "iat": 1782916578,
+    "exp": 1782920178
+  }
+}
+
+------------------------------------------------------------
+NOTAS IMPORTANTES
+------------------------------------------------------------
+- Las contraseñas se almacenan encriptadas con bcrypt.
+- El token JWT debe enviarse en el header Authorization para acceder a rutas protegidas.
+- Este archivo forma parte
